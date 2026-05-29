@@ -1,0 +1,792 @@
+/* ===========================
+   ОБЩИЕ СБРОСЫ
+   =========================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ===========================
+   ШАПКА (красная область)
+   =========================== */
+.header {
+    background: linear-gradient(135deg, #852727 0%, #000000 50%, #d32f2f 100%);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 60px;
+}
+
+/* ---------- Логотип ---------- */
+.header-logo {
+    display: flex;
+    align-items: left;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transform: translate(-170px, 0px)
+}
+
+.logo-icon {
+    font-size: 28px;
+    line-height: 1;
+    animation: rotate-icon 4s linear infinite;
+}
+
+@keyframes rotate-icon {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(10deg); }
+    50%  { transform: rotate(0deg); }
+    75%  { transform: rotate(-10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* ---------- Навигация ---------- */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transform: translate(220px, 0px)
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.nav-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---------- Бейджи ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 9px;
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    line-height: 1;
+}
+
+.badge-notif {
+    background: #ff6f00;
+    color: #fff;
+}
+
+.badge-chat {
+    background: #00e676;
+    color: #1b5e20;
+}
+
+.badge-likes {
+    background: #ffd600;
+    color: #f57f17;
+}
+
+/* ---------- Авторизация (отдельный блок) ---------- */
+.header-auth {
+    margin-left: auto;
+    transform: translate(110px, 0px);
+}
+
+.auth-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: #fff;
+    color: #b71c1c;
+    text-decoration: none;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+}
+
+.auth-btn:hover {
+    background: #f5f5f5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.auth-btn .nav-icon {
+    width: 40px;
+    height: 18px;
+}
+
+.auth-label {
+    font-size: 14px;
+}
+
+/* ===========================
+   ОСНОВНОЙ КОНТЕНТ
+   =========================== */
+.main-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 60px);
+    background: #fff;
+    margin: 20px;
+    border-radius: 12px;
+    border: 2px dashed #ccc;
+}
+
+.placeholder-text {
+    color: #999;
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* =========================================
+   СТИЛИ СТРАНИЦЫ ПРОФИЛЯ (Barter Style)
+   ========================================= */
+
+.profile-page {
+    background-color: #f4f6f8; /* Светло-серый фон как на главной */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Шапка (как на главной) */
+.main-header {
+    background-color: #581c1c; /* Темно-бордовый */
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-item {
+    color: #ddd;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: white;
+}
+
+.badge {
+    background-color: #28a745;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.header-nav-prof {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transform: translate(200px, 0px)
+}
+
+.badge.yellow { background-color: #ffc107; color: #333; }
+.badge.orange { background-color: #fd7e14; }
+.user-menu{
+    margin-left: auto;
+    transform: translate(110px, 0px);
+}
+
+.btn-profile {
+    background-color: white;
+    color: #581c1c;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+
+.btn-profile:hover {
+    transform: scale(1.05);
+}
+
+/* Контейнер профиля */
+.profile-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Карточка профиля (верхняя часть) */
+.profile-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f4f6f8;
+}
+
+.edit-avatar-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #581c1c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-info h1 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 28px;
+}
+
+.user-email {
+    color: #666;
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.user-status {
+    color: #28a745;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Макет: Сайдбар + Контент */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+}
+
+/* Сайдбар (Зеленая зона из твоего запроса, но в стиле Barter) */
+.profile-sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+.profile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 16px;
+    color: #555;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-tab-btn:hover {
+    background-color: #f4f6f8;
+    color: #581c1c;
+}
+
+.profile-tab-btn.active {
+    background-color: #581c1c;
+    color: white;
+    font-weight: bold;
+}
+
+.logout-btn {
+    color: #dc3545;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.logout-btn:hover {
+    background-color: #fff0f0;
+    color: #a71d2a;
+}
+
+/* Область контента (Розовая зона из твоего запроса) */
+.profile-content-area {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 400px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #999;
+    padding: 50px;
+    font-size: 18px;
+}
+
+/* Карточка товара внутри вкладок */
+.item-card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.item-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.item-status {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #e9ecef;
+}
+
+/* Кнопка "+" */
+.btn-add-item {
+    background-color: #581c1c;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.btn-add-item:hover {
+    transform: scale(1.1);
+    background-color: #7a2525;
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #581c1c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #7a2525;
+}
+
+/* Карточка товара в списке */
+.item-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: start;
+}
+
+.item-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.item-category {
+    font-size: 12px;
+    color: #666;
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.item-description {
+    font-size: 14px;
+    color: #555;
+}
+
+.profile-content-area {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    
+    /* Важно для бесконечного скролла */
+    height: 500px; /* Или calc(100vh - 300px) */
+    overflow-y: auto; 
+    position: relative;
+}
+
+/* Стиль для индикатора загрузки */
+.empty-state {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}.profile-content-area {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    
+    /* Важно для бесконечного скролла */
+    height: 500px; /* Или calc(100vh - 300px) */
+    overflow-y: auto; 
+    position: relative;
+}
+
+/* Стиль для индикатора загрузки */
+.empty-state {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* static/style.css */
+
+/* Карточка товара должна быть relative, чтобы кнопка позиционировалась относительно неё */
+.item-card {
+    position: relative; 
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: start;
+    transition: box-shadow 0.2s;
+}
+
+.item-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Кнопка удаления */
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* Скрыта по умолчанию */
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+/* Показываем кнопку при наведении на карточку */
+.item-card:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+    background-color: #d9363e;
+}
+
+/* Иконка мусорки (если используешь FontAwesome) */
+.delete-btn i {
+    font-size: 14px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-nav {
+        display: none; /* Скрываем навигацию на мобильных для простоты */
+    }
+}
+
+/* ===========================
+   АДАПТИВ
+   =========================== */
+
+/* Планшеты */
+@media (max-width: 768px) {
+    .nav-label {
+        display: none;          /* скрываем подписи */
+    }
+
+    .nav-link {
+        padding: 10px 14px;
+        justify-content: center;
+    }
+
+    .auth-label {
+        display: none;          /* скрываем "Войти" */
+    }
+
+    .auth-btn {
+        padding: 10px 14px;
+    }
+
+    .header-container {
+        padding: 0 12px;
+    }
+}
+
+/* Мобильные */
+@media (max-width: 480px) {
+    .header-container {
+        height: 56px;
+        padding: 0 8px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        font-size: 24px;
+    }
+
+    .header-nav {
+        gap: 0;
+    }
+
+    .nav-link {
+        padding: 10px 10px;
+    }
+
+    .nav-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .badge {
+        top: 0;
+        right: 2px;
+        min-width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+}
+
